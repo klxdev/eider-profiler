@@ -5,6 +5,10 @@ eider-profiler shares its major.minor version with the Eider toolchain (eider-la
 toolchain with another major.minor, and `report` and `diff` warn about a profile written by
 one.
 
+## 0.7.1
+
+For Eider 0.7.10. No profiler change. `scripts/build.sh` treats eider-logging as a local override too (eider-http depends on it).
+
 ## 0.7.0
 
 For Eider 0.7 (`eider = "0.7"`). Requires eider-http and eider-json 0.7.0. Nothing else changed.
