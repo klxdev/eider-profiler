@@ -5,6 +5,10 @@ eider-profiler shares its major.minor version with the Eider toolchain (eider-la
 toolchain with another major.minor, and `report` and `diff` warn about a profile written by
 one.
 
+## 0.9.0
+
+For Eider 0.9: the version and the `eider` series move to 0.9 with the toolchain. The kvstore instructions and tests set `KVSTORE_PROFILING=true` (it was `1`; eider-rpc 0.9.0).
+
 ## 0.8.0
 
 For Eider 0.8: the version and the `eider` series move to 0.8 with the toolchain; no source changes.
