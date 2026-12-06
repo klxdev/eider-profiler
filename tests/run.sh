@@ -138,7 +138,7 @@ elif ! ei build "$T/rpc/examples/kvstore/main.ei" --profile -o "$T/kvstore" > "$
   bad "build eider-rpc's examples/kvstore with --profile"; cat "$T/kv.build"
 else
   port=$((20000 + $$ % 20000))
-  KVSTORE_PROFILING=1 EIDER_PROF="$T/kv.prof" "$T/kvstore" $port > "$T/kv.log" 2>&1 &
+  KVSTORE_PROFILING=true EIDER_PROF="$T/kv.prof" "$T/kvstore" $port > "$T/kv.log" 2>&1 &
   pid=$!
   sleep 1
   "$L" --port $port --threads 8 --seconds 3 --keys 300 \

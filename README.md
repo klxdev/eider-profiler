@@ -82,13 +82,13 @@ Build the service with `--profile`, then any of:
   `route` (the pattern); `jsonrpc` adds `rpc` (the method). `report --by route` and
   `flame --label route=/kv/:key` split by them. In code: `profile.with_label("job", "resize", || ...)`.
 
-eider-rpc's examples/kvstore does all of it (`KVSTORE_PROFILING=1` turns the endpoints on). With the load
+eider-rpc's examples/kvstore does all of it (`KVSTORE_PROFILING=true` turns the endpoints on). With the load
 generator in this repository:
 
 ```sh
 (cd ../eider-rpc && sh scripts/build.sh)           # fetches examples/kvstore's dependencies
 EIDER_CACHE=off eider build ../eider-rpc/examples/kvstore/main.ei --profile -o kvstore
-KVSTORE_PROFILING=1 EIDER_PROF=kv.prof ./kvstore 18431 &
+KVSTORE_PROFILING=true EIDER_PROF=kv.prof ./kvstore 18431 &
 target/bin/eider-loadgen --port 18431 --threads 8 --seconds 4 --keys 500 \
   --req 'POST /rpc {"jsonrpc":"2.0","method":"kv.put","params":["k{n}","v{n}"],"id":1}' \
   --req 'POST /rpc {"jsonrpc":"2.0","method":"kv.get","params":["k{n}"],"id":2}' \
