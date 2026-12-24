@@ -141,3 +141,7 @@ else (json, when the toolchain is an eider-lang checkout) its pinned `.vendor/js
 (fetched and hash-checked by its `scripts/vendor.sh fetch json`). The kvstore load test of `tests/run.sh`
 builds eider-rpc's examples/kvstore from its checkout (`$EIDER_RPC`, default `../eider-rpc`)
 and is skipped without one.
+
+## Licence
+
+Copyright 2026 klxdev. Licensed under the [Apache License, Version 2.0](LICENSE).
